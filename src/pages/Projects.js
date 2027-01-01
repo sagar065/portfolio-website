@@ -13,7 +13,7 @@ const Projects = () => {
       className={`min-h-screen py-20 transition-colors duration-300 ${
         theme === 'light'
           ? 'bg-white text-richblack-900'
-          : 'bg-richblack-800 text-pure-greys-25'
+          : 'bg-richblack-900 text-pure-greys-25'
       }`}
     >
       <div className="container mx-auto px-6 max-w-6xl">
