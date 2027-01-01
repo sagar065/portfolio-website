@@ -35,21 +35,24 @@ const ProjectsSection = () => {
 
                   <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto'>
                       {
-                        projects.map((project,index) => (
+                        projects.slice(0,3).map((project,index) => (
                           <ProjectCard key={index} project={project}/>
                         ))
                       }
                   </div>
 
-                  <div className='text-center mt-12'>
-                      <Link to='#Home' 
-                      className={`inline-flex space-x-2 items-center px-6 py-3 rounded-lg transition duration-300 font-medium
-                      ${theme === "light" ? " border border-purple bg-purple/20 hover:bg-purple text-richblack-900 font-semibold " : " text-pure-greys-25 bg-richblack-700 hover:bg-richblack-800"}`}>
-                          <span>View More Projects</span>
-                          <FaArrowRight/>
-                      </Link>
-                  </div>
-
+                  {
+                    projects.length > 3 && (
+                      <div className='text-center mt-12'>
+                        <Link to="/all-projects" 
+                        className={`inline-flex space-x-2 items-center px-6 py-3 rounded-lg transition duration-300 font-medium
+                        ${theme === "light" ? " border border-purple bg-purple/20 hover:bg-purple text-richblack-900 font-semibold " : " text-pure-greys-25 bg-richblack-700 hover:bg-richblack-800"}`}>
+                            <span>View More Projects</span>
+                            <FaArrowRight/>
+                        </Link>
+                      </div>
+                    )
+                  }
         </div>
 
     </motion.div>
